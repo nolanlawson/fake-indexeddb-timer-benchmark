@@ -64,3 +64,27 @@ w.onclick = () => {
     });
     test()
 }
+
+pTUB.onclick = () => {
+    log('Running...')
+    globalThis.setImmediateImplementation = (fn => {
+        scheduler.postTask(fn, { priority: 'user-blocking' })
+    });
+    test()
+}
+
+pTUV.onclick = () => {
+    log('Running...')
+    globalThis.setImmediateImplementation = (fn => {
+        scheduler.postTask(fn, { priority: 'user-visible' })
+    });
+    test()
+}
+
+pTB.onclick = () => {
+    log('Running...')
+    globalThis.setImmediateImplementation = (fn => {
+        scheduler.postTask(fn, { priority: 'background' })
+    });
+    test()
+}
